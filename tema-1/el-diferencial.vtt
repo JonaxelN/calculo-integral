@@ -1,0 +1,209 @@
+WEBVTT
+
+1
+00:00:00.600 --> 00:00:04.692
+Una pregunta rápida: si la Tierra es redonda, ¿por qué la ves plana?
+
+2
+00:00:04.872 --> 00:00:07.148
+Porque la ves desde muy, muy cerquita.
+
+3
+00:00:07.328 --> 00:00:11.854
+Pues con ese mismo truco, acercarte muchísimo, funciona todo el cálculo.
+
+4
+00:00:12.484 --> 00:00:16.753
+Tema uno: el diferencial. Te prometo que es más fácil de lo que suena.
+
+5
+00:00:17.383 --> 00:00:20.471
+Imagina que esta curva es una rampa de patineta.
+
+6
+00:00:20.652 --> 00:00:23.442
+Escoge un punto, y acércate con una lupa.
+
+7
+00:00:23.622 --> 00:00:27.648
+Más cerca. Más cerca. ¿Ya viste? ¡La curva parece una línea recta!
+
+8
+00:00:27.829 --> 00:00:32.518
+Y con las rectas todo es fácil, porque una recta sube siempre al mismo ritmo.
+
+9
+00:00:33.148 --> 00:00:39.629
+Ahora da un pasito chiquitito hacia la derecha. Ese pasito se llama diferencial de equis, y se lee: de equis.
+
+10
+00:00:39.809 --> 00:00:45.010
+Al avanzar, también subiste un poquito. Esa subidita es el diferencial de ye: de ye.
+
+11
+00:00:45.190 --> 00:00:51.735
+¿Y cuánto subes? Depende de qué tan inclinada está la rampa. Y esa inclinación ya la conoces: ¡es la derivada!
+
+12
+00:00:51.915 --> 00:00:56.070
+Entonces, lo que subes es igual a la inclinación, por lo que avanzaste.
+
+13
+00:00:56.250 --> 00:01:01.898
+De ye, es igual a efe prima de equis, por de equis. Esta es la fórmula más importante del video.
+
+14
+00:01:02.078 --> 00:01:08.858
+Mira: donde la rampa está casi plana, subes poquito. Donde está muy empinada, con el mismo pasito subes un montón.
+
+15
+00:01:10.088 --> 00:01:15.116
+Vamos a verlo con un cuadrado. Si su lado mide equis, su área es equis al cuadrado.
+
+16
+00:01:15.297 --> 00:01:18.194
+Ahora, haz crecer el lado un poquitito: de equis.
+
+17
+00:01:18.374 --> 00:01:24.364
+¿Qué área nueva apareció? Una tira de este lado, y otra tira arriba. Cada una mide equis, por de equis.
+
+18
+00:01:24.544 --> 00:01:30.107
+Son dos tiras: dos equis, por de equis. ¡Y dos equis es justo la derivada de equis al cuadrado!
+
+19
+00:01:30.287 --> 00:01:33.184
+¿Y la esquinita? Es tan diminuta, que la ignoramos.
+
+20
+00:01:33.364 --> 00:01:42.404
+Con números: si el lado mide diez y crece una décima, el diferencial dice que el área crece dos. El valor real es dos punto cero uno. ¡Casi perfecto!
+
+21
+00:01:43.634 --> 00:01:48.088
+Entonces, para sacar cualquier diferencial, la receta tiene dos pasos.
+
+22
+00:01:48.268 --> 00:01:51.931
+Paso uno: deriva. Paso dos: multiplica por de equis. Y ya.
+
+23
+00:01:53.461 --> 00:01:55.952
+Vamos con el ejercicio uno de tu guía.
+
+24
+00:01:56.132 --> 00:02:02.757
+Tres equis cúbica: el exponente tres baja multiplicando, y luego le quitas uno. Queda nueve equis cuadrada.
+
+25
+00:02:02.937 --> 00:02:08.607
+Doce equis cuadrada se vuelve veinticuatro equis. Y menos ocho equis, se vuelve menos ocho.
+
+26
+00:02:08.787 --> 00:02:13.454
+Encierra todo entre paréntesis, y pégale su de equis. ¡Ejercicio resuelto!
+
+27
+00:02:14.435 --> 00:02:20.168
+Ojo: un error muy común es olvidar el de equis. Sin él, tienes una derivada, no un diferencial.
+
+28
+00:02:20.799 --> 00:02:28.346
+¿Y si hay una función metida dentro de otra? Piensa en una caja de regalo: primero abres la caja, y luego ves lo que hay adentro.
+
+29
+00:02:29.976 --> 00:02:34.066
+Ejercicio cuatro: seno de, cuatro equis cuadrada más nueve equis.
+
+30
+00:02:34.247 --> 00:02:37.464
+La caja es el seno. Y a lo de adentro le llamamos u.
+
+31
+00:02:37.644 --> 00:02:42.216
+Primero la caja: la derivada de seno es coseno. Lo de adentro no se toca.
+
+32
+00:02:42.397 --> 00:02:46.659
+Luego, multiplica por la derivada de lo de adentro: ocho equis más nueve.
+
+33
+00:02:46.839 --> 00:02:51.677
+Y al final, su de equis. Caja, por adentro, por de equis. Siempre es el mismo orden.
+
+34
+00:02:53.107 --> 00:02:56.387
+Con una raíz es el mismo truco. Ejercicio siete.
+
+35
+00:02:56.567 --> 00:03:01.832
+La raíz es la caja. Su regla es: la derivada de adentro, entre dos veces la misma raíz.
+
+36
+00:03:02.012 --> 00:03:09.388
+La derivada de adentro es seis equis menos dos. Sacas mitad arriba y abajo, y queda tres equis menos uno, sobre la raíz.
+
+37
+00:03:10.819 --> 00:03:13.096
+¿Y las divisiones? Ejercicio nueve.
+
+38
+00:03:13.277 --> 00:03:19.075
+Abajo por la derivada de arriba, menos arriba por la derivada de abajo, todo sobre abajo al cuadrado.
+
+39
+00:03:19.255 --> 00:03:23.815
+Haces las cuentas, las equis se cancelan, y arriba queda menos veintidós.
+
+40
+00:03:25.446 --> 00:03:30.387
+Tu guía trae veintisiete fórmulas, pero no te asustes: son solo cuatro familias.
+
+41
+00:03:30.567 --> 00:03:34.232
+Las básicas: sumas, productos, divisiones y potencias.
+
+42
+00:03:34.412 --> 00:03:40.829
+Las trigonométricas. Truco: las que empiezan con ce, coseno, cotangente y cosecante, llevan signo menos.
+
+43
+00:03:41.009 --> 00:03:45.057
+Las inversas, que empiezan con arco. Aquí funciona el mismo truco.
+
+44
+00:03:45.238 --> 00:03:50.971
+Y las exponenciales y logaritmos. La más bonita: la letra e, elevada a la u, se queda igualita.
+
+45
+00:03:51.152 --> 00:03:54.688
+Y todas terminan igual: por la derivada de u, y por de equis.
+
+46
+00:03:56.119 --> 00:04:01.595
+¡Te toca! Ejercicio tres: raíz cúbica de seis equis más dos. Ponle pausa, e inténtalo.
+
+47
+00:04:08.076 --> 00:04:14.386
+¿Ya? La raíz cúbica es un exponente de un tercio. Baja el un tercio, y el exponente queda en menos dos tercios.
+
+48
+00:04:14.566 --> 00:04:20.918
+La derivada de adentro es seis, y seis por un tercio es dos. El exponente negativo manda la raíz para abajo.
+
+49
+00:04:21.099 --> 00:04:25.873
+Y queda dos, sobre la raíz cúbica de seis equis más dos, al cuadrado, por de equis.
+
+50
+00:04:27.903 --> 00:04:34.213
+Repasemos. De equis es un pasito. De ye es lo que subes. Y para calcularlo: deriva, y multiplica por de equis.
+
+51
+00:04:34.393 --> 00:04:41.556
+¿Y esto qué tiene que ver con las integrales? Una integral junta todos esos pasitos, para reconstruir la función completa.
+
+52
+00:04:41.736 --> 00:04:45.753
+Pero eso viene en el siguiente tema. Primero, ¡a practicar en el juego!

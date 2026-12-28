@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rampa del diferencial</title>
+<meta name="claude:search" content="Juego educativo de cálculo en español para practicar diferenciales. En el nivel 1 eliges contra reloj qué fórmula toca; en el nivel 2 resuelves ejercicios paso a paso. Cada acierto sube a un patinador por una rampa al atardecer. Quiz de derivadas, regla de la cadena y formulario.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;600;800;900&display=swap">
+<style>
+:root{color-scheme:light;--ink:#0B2F38;--teal:#0B4F5C;--sol:#FFE14D;--rojo:#B3261E}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;min-height:100vh;background:var(--teal);color:var(--ink);font:16px/1.5 Rubik,system-ui,sans-serif;overflow-x:clip}
+header{background:linear-gradient(#FF6B4A,#FFBE73);overflow:hidden}
+#top{max-width:900px;margin:auto;padding:14px 16px 0;display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:60px;font-weight:600;position:relative;z-index:1}
+#esc{display:block;width:100%;max-width:820px;margin:4px auto 0;overflow:visible}
+main{max-width:820px;margin:auto;padding:20px 16px 48px}
+h1{font-weight:900;font-size:clamp(34px,7vw,52px);line-height:1.05;margin:0 0 10px;color:#fff;text-wrap:balance}
+main>p{color:#fff;max-width:60ch;margin:0 0 20px;font-size:17px}
+button{font:600 16px/1.3 Rubik,system-ui,sans-serif;color:var(--ink);border:0;border-radius:14px;min-height:48px;padding:12px 18px;cursor:pointer;background:#fff}
+button:focus-visible,input:focus-visible{outline:4px solid #fff;outline-offset:3px}
+.nivel{display:block;width:100%;text-align:left;padding:18px 22px;margin-bottom:14px;box-shadow:0 5px 0 #06333C}
+.nivel b{display:block;font-size:22px;font-weight:800}.nivel span{font-weight:400}.nivel i{font-style:normal;display:block;margin-top:6px}
+.uno{background:var(--sol)}
+label{color:#fff;display:flex;gap:10px;align-items:center;min-height:44px}input{width:22px;height:22px;accent-color:#FF6B4A}
+#top button{min-height:44px;padding:8px 16px}
+.q{background:#fff;border-radius:20px;padding:18px 18px 22px;text-align:center}
+.q p{margin:0 0 6px;font-weight:600}.f{font-size:clamp(26px,6.4vw,44px);overflow-x:auto;overflow-y:hidden;padding:8px 0}
+#t{height:12px;border-radius:9px;background:#083E49;margin:14px 0;overflow:hidden}#t div{height:100%;width:100%;background:var(--sol);transform-origin:left}
+.ops{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:14px}.ops.una{grid-template-columns:minmax(0,1fr)}
+.ops button{font-size:22px;min-height:76px;box-shadow:0 4px 0 #06333C;overflow-x:auto;overflow-y:hidden}
+.ops.una button{font-size:clamp(16px,4.3vw,22px)}
+.ops button:disabled{cursor:default}.ops .ok{background:#BDF0C8}.ops .no{background:#FFC9C2}.ops .no::after{content:"No";display:block;font-size:14px;color:var(--rojo)}.ops .ok::after{content:"Correcto";display:block;font-size:14px}
+#fb{background:var(--sol);border-radius:16px;padding:16px 18px;margin-top:16px;font-size:17px}#fb b{display:block;font-size:20px;font-weight:800}#fb button{margin-top:12px;background:var(--ink);color:#fff}
+#fb.mal{background:#FFD9D3}
+.pasos{display:flex;gap:8px;margin-bottom:12px}.pasos i{flex:1;height:8px;border-radius:5px;background:#083E49}.pasos .y{background:var(--sol)}
+.fin{font-size:clamp(56px,14vw,96px);font-weight:900;color:var(--sol);line-height:1}
+.rep{background:#fff;border-radius:16px;padding:14px 18px;margin:0 0 10px;display:flex;flex-wrap:wrap;gap:4px 20px;align-items:center}.rep span{font-size:20px}
+.fila{display:flex;flex-wrap:wrap;gap:12px;margin-top:18px}
+</style></head><body>
+<header><div id="top"></div>
+<svg id="esc" viewBox="0 0 800 270" role="img" aria-label="Patinador subiendo una rampa">
+<circle cx="250" cy="150" r="74" fill="#FFE9A8"/>
+<path d="M-2000 215 Q-1000 90 -300 205 Q0 130 180 200 Q330 140 520 205 Q900 60 1500 190 T3000 180 V300 H-2000Z" fill="#F08A5D"/>
+<path d="M-2000 236 Q-400 190 100 232 Q400 200 700 236 H3000 V300 H-2000Z" fill="#C8584A"/>
+<path id="ramp" fill="#0B4F5C"/><path id="filo" fill="none" stroke="#FFE14D" stroke-width="6" stroke-linecap="round"/>
+<g transform="translate(748 60)"><path d="M0 0V-46" stroke="#0B2F38" stroke-width="5"/><path d="M2 -46 L34 -36 L2 -25Z" fill="#fff"/></g>
+<g id="pat" fill="none" stroke="#0B2F38" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"><path d="M-25 -14 Q-20 -10 -14 -10 H14 Q20 -10 25 -14" stroke="#fff"/><circle cx="-13" cy="-5" r="4" fill="#0B2F38" stroke="none"/><circle cx="13" cy="-5" r="4" fill="#0B2F38" stroke="none"/><path d="M-11 -13 L-5 -29 L2 -36 L12 -25 L13 -13"/><path d="M2 -36 L6 -58" stroke="#B3261E" stroke-width="10"/><path d="M5 -56 L-12 -47 M6 -56 L23 -62"/><circle cx="9" cy="-72" r="9" fill="#8A4B2A" stroke="none"/><path d="M-1 -74 Q8 -88 18 -75 L25 -74" fill="#FFE14D" stroke="#FFE14D" stroke-width="3"/></g>
+</svg></header>
+<main id="m"></main>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script>{
+const R=String.raw, m=document.getElementById('m'), top_=document.getElementById('top');
+const K=s=>window.katex?katex.renderToString(s,{throwOnError:false,output:'html'}):s;
+const txt=s=>s.replace(/\$([^$]+)\$/g,(_,x)=>K(x));
+const quieto=matchMedia('(prefers-reduced-motion:reduce)').matches;
+// --- Fórmulas y preguntas del nivel 1: [función, correcta, distractores, última operación, u]
+const F={raiz:R`d\sqrt{u}`,uv:R`d(u\cdot v)`,div:R`d\left(\tfrac{u}{v}\right)`,un:R`d(u^n)`,sen:R`d(\operatorname{sen}u)`,cos:R`d(\cos u)`,tan:R`d(\tan u)`,eu:R`d(e^u)`,au:R`d(a^u)`,ln:R`d(\ln u)`,sum:R`d(u+v)`,cu:R`d\left(\tfrac{c}{u}\right)`,uc:R`d\left(\tfrac{u}{c}\right)`,at:R`d(\arctan u)`};
+const Q=[
+[R`\cos(7x)`,'cos',['un','uv','sen'],'sacar coseno','7x'],
+[R`(x^3-4)^6`,'un',['sum','eu','cu'],'elevar a la 6','x^3-4'],
+[R`e^{5x^2}`,'eu',['un','au','uv'],'la exponencial','5x^2'],
+[R`\cos^3x`,'un',['cos','sen','au'],R`elevar al cubo, porque es $(\cos x)^3$`,R`\cos x`],
+[R`\cos(x^3)`,'cos',['un','uv','sen'],'sacar coseno','x^3'],
+[R`\ln(x^2+1)`,'ln',['sum','un','cu'],'sacar logaritmo','x^2+1'],
+[R`3^x`,'au',['un','eu','ln'],'una exponencial: la x está arriba','x'],
+[R`x^3`,'un',['au','cu','sum'],'elevar: la x está abajo','x'],
+[R`\dfrac{x^2-5}{4}`,'uc',['cu','un','raiz'],'dividir entre un número','x^2-5'],
+[R`\dfrac{4}{x^2-5}`,'cu',['uc','ln','raiz'],'dividir un número entre u','x^2-5'],
+[R`\sqrt{5x+1}`,'raiz',['sum','cu','uv'],'sacar raíz','5x+1'],
+[R`\dfrac{3x+1}{x^2+2}`,'div',['uc','cu','un'],'dividir, con x arriba y abajo',R`3x+1,\; v=x^2+2`],
+[R`x\,e^x`,'uv',['eu','un','sum'],'multiplicar',R`x,\; v=e^x`],
+[R`x^2+\operatorname{sen}x`,'sum',['sen','un','uv'],'sumar',R`x^2,\; v=\operatorname{sen}x`],
+[R`\arctan(2x)`,'at',['tan','div','un'],'sacar arcotangente','2x'],
+[R`\operatorname{sen}\sqrt{x}`,'sen',['raiz','uv','un'],'sacar seno',R`\sqrt{x}`],
+[R`\sqrt{\operatorname{sen}x}`,'raiz',['sen','uv','cu'],'sacar raíz',R`\operatorname{sen}x`],
+[R`\ln^2x`,'un',['ln','eu','cu'],R`elevar al cuadrado, porque es $(\ln x)^2$`,R`\ln x`]];
+// --- Nivel 2: ejercicios de la guía. La primera opción es la correcta; las demás traen su pista.
+const E2=[
+{n:2,f:R`y=\dfrac{3x^2-4x}{2x-4}`,p:[
+ ['¿Qué fórmula toca?',[[F.div],[F.uc,'Esa es para cuando abajo solo hay un número. Aquí abajo hay x.'],[F.uv,'Lo último que haces es dividir, no multiplicar.']]],
+ [R`Arriba va $v\,u'-u\,v'$. ¿Cómo queda?`,[[R`(2x-4)(6x-4)-(3x^2-4x)(2)`],[R`(3x^2-4x)(2)-(2x-4)(6x-4)`,'Está al revés: primero va abajo por la derivada de arriba.'],[R`(2x-4)(6x-4)+(3x^2-4x)(2)`,'En la división va una resta. La suma es del producto.']]],
+ ['Simplifica. ¿Cuál es el diferencial?',[[R`dy=\dfrac{6x^2-24x+16}{(2x-4)^2}\,dx`],[R`dy=\dfrac{6x^2-24x+16}{2x-4}\,dx`,'Falta algo abajo: v va al cuadrado.'],[R`dy=\dfrac{6x^2-24x+16}{(2x-4)^2}`,'¡Se te olvidó el dx! Así no es un diferencial.']]]]},
+{n:5,f:R`y=\tan\!\left(\dfrac{2x-3}{x+1}\right)`,p:[
+ ['¿Qué fórmula toca primero?',[[F.tan],[F.div,'La división está adentro. ¿Qué es lo último que haces?'],[F.un,'Aquí nada está elevado a una potencia.']]],
+ [R`Lo de adentro es $u=\frac{2x-3}{x+1}$. ¿Cuánto vale $u'$?`,[[R`\dfrac{5}{(x+1)^2}`],[R`\dfrac{-5}{(x+1)^2}`,'Revisa el orden: 2(x+1) − (2x−3) = 5.'],[R`2`,'No se deriva arriba y abajo por separado: usa la fórmula de u/v.']]],
+ ['¿Cuál es el diferencial?',[[R`dy=\dfrac{5}{(x+1)^2}\sec^2\!\left(\dfrac{2x-3}{x+1}\right)dx`],[R`dy=\sec^2\!\left(\dfrac{2x-3}{x+1}\right)dx`,'Derivaste la caja, pero falta multiplicar por u′.'],[R`dy=\dfrac{5}{(x+1)^2}\tan^2\!\left(\dfrac{2x-3}{x+1}\right)dx`,'La derivada de tangente es secante al cuadrado.']]]],
+ nota:R`Ojo: la guía impresa pone $(x-1)^2$ abajo, pero es una errata. Lo correcto es $(x+1)^2$.`},
+{n:8,f:R`y=\dfrac{3}{(2x^2-x)^3}`,p:[
+ ['Conviene reescribirla. ¿Cómo queda?',[[R`y=3(2x^2-x)^{-3}`],[R`y=3(2x^2-x)^{3}`,'Al subir una potencia, el exponente cambia de signo.'],[R`y=\tfrac13(2x^2-x)^{-3}`,'El 3 ya estaba arriba, así que se queda igual.']]],
+ [R`Ahora es una potencia con $u=2x^2-x$. ¿Cuánto vale $u'$?`,[[R`4x-1`],[R`4x`,'Falta derivar el −x.'],[R`2x-1`,R`Al derivar $2x^2$ el exponente baja multiplicando: 2 por 2.`]]],
+ ['¿Cuál es el diferencial?',[[R`dy=\dfrac{9-36x}{(2x^2-x)^4}\,dx`],[R`dy=\dfrac{9-36x}{(2x^2-x)^2}\,dx`,'Al exponente se le resta uno: −3 − 1 = −4.'],[R`dy=\dfrac{-9}{(2x^2-x)^4}\,dx`,'Falta multiplicar por u′ = 4x − 1.']]]]},
+{n:10,f:R`y=\ln\sqrt{3x^2+2x}`,p:[
+ ['¿Qué fórmula toca primero?',[[F.ln],[F.raiz,'La raíz está adentro. Lo último es el logaritmo.'],[F.sum,'La suma está hasta adentro, es la primera capa.']]],
+ ['Truco de logaritmos: ¿cómo se simplifica?',[[R`y=\tfrac12\ln(3x^2+2x)`],[R`y=2\ln(3x^2+2x)`,'La raíz es exponente ½, no 2.'],[R`y=\sqrt{\ln(3x^2+2x)}`,'La raíz está adentro del logaritmo, no afuera.']]],
+ ['¿Cuál es el diferencial?',[[R`dy=\dfrac{3x+1}{3x^2+2x}\,dx`],[R`dy=\dfrac{6x+2}{3x^2+2x}\,dx`,'Casi: falta multiplicar por ½.'],[R`dy=\dfrac{1}{2(3x^2+2x)}\,dx`,'Falta multiplicar por u′ = 6x + 2.']]]]},
+{n:6,f:R`y=\arccos\!\left(\dfrac{x}{x-5}\right)`,p:[
+ ['Este es el jefe final. ¿Qué fórmula toca?',[[R`d(\arccos u)`],[F.cos,'Arccos no es coseno: es su inversa y tiene otra fórmula.'],[F.div,'La división está adentro.']]],
+ [R`Con $u=\frac{x}{x-5}$, ¿cuánto vale $u'$?`,[[R`\dfrac{-5}{(x-5)^2}`],[R`\dfrac{5}{(x-5)^2}`,'Revisa el signo: 1(x−5) − x(1) = −5.'],[R`1`,'No se deriva arriba y abajo por separado.']]],
+ [R`Usa $\dfrac{-u'}{\sqrt{1-u^2}}$. ¿Cómo queda?`,[[R`dy=\dfrac{5}{|x-5|\sqrt{25-10x}}\,dx`],[R`dy=\dfrac{-5}{|x-5|\sqrt{25-10x}}\,dx`,'Menos por menos da más.'],[R`dy=\dfrac{5}{\sqrt{25-10x}}\,dx`,R`Falta $|x-5|$: aparece al simplificar $(x-5)^2$ con la raíz.`]]]],
+ nota:R`La guía lo escribe como $(x-5)$ sin valor absoluto. En tu examen, usa la forma que pida tu profe.`}];
+// --- Rampa
+const X=t=>60+t*680,Y=t=>260-200*t*t;let d='';for(let i=0;i<=40;i++)d+=` L${X(i/40)} ${Y(i/40)}`;
+document.getElementById('ramp').setAttribute('d','M-2000 300 V260'+d+' H3000 V300Z');document.getElementById('filo').setAttribute('d','M'+d.slice(2));
+let pos=0,anim=0;const pon=t=>document.getElementById('pat').setAttribute('transform',`translate(${X(t)} ${Y(t)-2}) rotate(${-Math.atan(400*t/680)*57.3})`);
+const sube=a=>{cancelAnimationFrame(anim);const de=pos,t0=performance.now();if(quieto){pos=a;return pon(a)}
+ const f=n=>{const k=Math.min(1,(n-t0)/700),e=1-(1-k)**3;pos=de+(a-de)*e;pon(pos);if(k<1)anim=requestAnimationFrame(f)};anim=requestAnimationFrame(f)};pon(0);
+// --- Estado
+let S={v:'ini'},B={};try{B=JSON.parse(localStorage.getItem('rampa')||'{}')}catch{}
+const guarda=()=>{try{localStorage.setItem('rampa',JSON.stringify(B))}catch{}};
+const mez=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const N1=12,SEG=15;let reloj=0;const para=()=>{clearInterval(reloj);reloj=0};
+const $=i=>document.getElementById(i);
+const barra=(a,b)=>{top_.innerHTML=a?`<span>${a}</span><span>${b}</span><button id="salir">Salir</button>`:'';if(a)$('salir').onclick=()=>{S={v:'ini'};pinta()}};
+const pinta=()=>{para();({ini,n1,n2,fin})[S.v]()};
+function ini(){barra();sube(0);m.innerHTML=`<h1>Rampa del diferencial</h1><p>Cada acierto te sube por la rampa. Primero aprende a reconocer la fórmula, y luego resuelve.</p>
+<button class="nivel uno" id="b1"><b>Nivel 1: ¿Qué fórmula uso?</b><span>${N1} funciones. Solo elige la fórmula, no resuelvas nada.</span>${B.n1!=null?`<i>Tu récord: ${B.n1} de ${N1} a la primera</i>`:''}</button>
+<button class="nivel" id="b2"><b>Nivel 2: Resuélvelo</b><span>Ejercicios 2, 5, 6, 8 y 10 de la guía, paso a paso.</span>${B.n2!=null?`<i>Tu récord: ${B.n2} de 15 pasos a la primera</i>`:''}</button>
+<label for="cr"><input type="checkbox" id="cr" ${B.sin?'':'checked'}> Jugar el nivel 1 con reloj (${SEG} segundos)</label>`;
+ $('cr').onchange=e=>{B.sin=!e.target.checked;guarda()};
+ $('b1').onclick=()=>{S={v:'n1',cola:mez(Q.map((_,i)=>i)).slice(0,N1),hechas:0,bien:0,racha:0,fallos:[],r:null};nueva()};
+ $('b2').onclick=()=>{S={v:'n2',e:0,p:0,bien:0,mal:[],r:null};nuevo2()}}
+function nueva(){S.r=null;const q=Q[S.cola[0]];S.ops=mez([q[1],...q[2]]);S.t=SEG;pinta()}
+function n1(){const i=S.cola[0],q=Q[i];sube(S.hechas/N1);barra(`${S.hechas} de ${N1}`,S.racha>1?`Racha: ${S.racha}`:'');
+ m.innerHTML=`<div class="q"><p>¿Cuál es la última operación?</p><div class="f">${K(q[0])}</div></div>${B.sin?'':'<div id="t"><div></div></div>'}
+ <div class="ops">${S.ops.map(o=>`<button data-o="${o}" aria-label="Fórmula ${o}" ${S.r?'disabled':''} class="${S.r?(o===q[1]?'ok':o===S.r?'no':''):''}">${K(F[o])}</button>`).join('')}</div>
+ ${S.r?`<div id="fb" class="${S.r===q[1]?'':'mal'}" role="status"><b>${S.r===q[1]?'¡Bien!':S.r==='x'?'Se acabó el tiempo':'Todavía no'}</b>Lo último es ${txt(q[3])}. Aquí ${K('u='+q[4])}.${S.r===q[1]?'':' Te la vuelvo a preguntar al final.'}<br><button id="sig">Siguiente</button></div>`:''}`;
+ if(S.r){$('sig').onclick=()=>{const ok=S.r===q[1];S.cola.shift();if(!ok)S.cola.push(i);S.cola.length?nueva():acaba('n1',S.bien,N1)};$('sig').focus({preventScroll:true});$('fb').scrollIntoView({block:'nearest'});return}
+ m.querySelectorAll('.ops button').forEach(b=>b.onclick=()=>resp(b.dataset.o));
+ if(!B.sin){const ba=$('t').firstChild,ver=()=>ba.style.width=S.t/SEG*100+'%';ver();reloj=setInterval(()=>{if(document.hidden)return;S.t-=.1;ver();if(S.t<=0)resp('x')},100)}}
+function resp(o){const i=S.cola[0],q=Q[i];S.r=o;if(o===q[1]){S.hechas++;S.racha++;if(!S.fallos.includes(i))S.bien++}else{S.racha=0;if(!S.fallos.includes(i))S.fallos.push(i)}pinta()}
+function nuevo2(){S.r=null;S.mal=[];S.ops=mez([0,1,2]);pinta()}
+function n2(){const e=E2[S.e],[t,o]=e.p[S.p],h=S.e*3+S.p+(S.r===0?1:0);sube(h/15);barra(`Ejercicio ${e.n} de la guía`,`${S.e+1} de ${E2.length}`);
+ m.innerHTML=`<div class="pasos" aria-hidden="true">${[0,1,2].map(i=>`<i class="${i<S.p||(i===S.p&&S.r===0)?'y':''}"></i>`).join('')}</div><div class="q"><div class="f">${K(e.f)}</div><p>${txt(t)}</p></div>
+ <div class="ops una">${S.ops.map(i=>`<button data-i="${i}" ${S.r===0||S.mal.includes(i)?'disabled':''} class="${S.r===0&&i===0?'ok':S.mal.includes(i)?'no':''}">${K(o[i][0])}</button>`).join('')}</div>
+ ${S.r==null?'':S.r===0?`<div id="fb" role="status"><b>${S.p===2?'¡Ejercicio resuelto!':'¡Bien!'}</b>${S.p===2&&e.nota?txt(e.nota)+'<br>':''}<button id="sig">${S.p<2?'Siguiente paso':S.e<E2.length-1?'Siguiente ejercicio':'Ver resultado'}</button></div>`:`<div id="fb" class="mal" role="status"><b>Pista</b>${txt(o[S.r][1])}</div>`}`;
+ m.querySelectorAll('.ops button').forEach(b=>b.onclick=()=>{const i=+b.dataset.i;S.r=i;if(i)S.mal.push(i);else if(!S.mal.length)S.bien++;pinta()});
+ if($('fb'))$('fb').scrollIntoView({block:'nearest'});
+ if(S.r===0){$('sig').focus({preventScroll:true});$('sig').onclick=()=>{if(S.p<2)S.p++;else{S.p=0;S.e++}S.e<E2.length?nuevo2():acaba('n2',S.bien,15)}}}
+function acaba(n,b,de){B[n]=Math.max(B[n]||0,b);guarda();S={v:'fin',n,b,de,fallos:S.fallos||[]};pinta()}
+function fin(){sube(1);barra();const {n,b,de,fallos}=S;m.innerHTML=`<div class="fin">${b} de ${de}</div><h1>${b===de?'¡Rampa perfecta!':b>=de*.75?'¡Llegaste arriba!':'Llegaste. Otra vuelta y sale mejor.'}</h1><p>Aciertos a la primera.${fallos.length?' Repasa estas:':''}</p>
+ ${fallos.map(i=>`<div class="rep"><span>${K(Q[i][0])}</span><span>${K(F[Q[i][1]])}</span></div>`).join('')}<div class="fila"><button class="uno" id="a">${n==='n1'?'Ir al nivel 2':'Repetir nivel 2'}</button><button id="b">Volver al inicio</button></div>`;
+ $('a').onclick=()=>{S={v:'n2',e:0,p:0,bien:0,mal:[],r:null};nuevo2()};$('b').onclick=()=>{S={v:'ini'};pinta()}}
+addEventListener('keydown',e=>{if(e.key>='1'&&e.key<='4'){const b=m.querySelectorAll('.ops button')[e.key-1];if(b&&!b.disabled)b.click()}});
+const hot=window.claude?.hot;hot?.snapshot?.(()=>S);
+const arranca=x=>{if(x?.v)S=x;pinta()};hot?.ready?hot.ready(arranca):arranca(hot?.data);
+}</script></body></html>
