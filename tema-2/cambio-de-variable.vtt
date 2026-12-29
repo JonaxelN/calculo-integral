@@ -1,0 +1,161 @@
+WEBVTT
+
+1
+00:00:00.600 --> 00:00:04.557
+¿Te acuerdas de las cajas de regalo? Una función adentro de otra.
+
+2
+00:00:04.737 --> 00:00:10.087
+Al derivar equis cuadrada más uno, al cubo, abres la caja, y afuera aparece un dos equis.
+
+3
+00:00:10.267 --> 00:00:13.995
+Ese dos equis es una huella. Te avisa que ahí hubo una caja.
+
+4
+00:00:15.626 --> 00:00:20.861
+Para integrar, buscas dos cosas: la caja, que se llama u, y su huella, que se llama de u.
+
+5
+00:00:21.041 --> 00:00:26.178
+Aquí, la u es equis cuadrada más uno. Y de u, su diferencial, es dos equis, de equis.
+
+6
+00:00:26.858 --> 00:00:31.372
+Cambias una cosa por la otra, y la integral queda cortita: u cuadrada, de u.
+
+7
+00:00:31.552 --> 00:00:37.115
+Esa ya la sabes hacer: u cúbica, entre tres. Y al final, pones otra vez lo que era u. Más ce.
+
+8
+00:00:39.145 --> 00:00:42.063
+Siempre son cuatro pasos. Uno: escoge la u.
+
+9
+00:00:42.243 --> 00:00:45.694
+Dos: saca de u, o sea, deriva y multiplica por de equis.
+
+10
+00:00:45.874 --> 00:00:49.432
+Tres: cambia todo a u, e integra. Cuatro: regresa a equis.
+
+11
+00:00:51.262 --> 00:00:57.103
+Ejercicio siete de tu guía: tres equis menos cinco, al cubo. La caja es tres equis menos cinco.
+
+12
+00:00:57.283 --> 00:01:01.544
+De u, es tres de equis. Pero en la integral solo hay de equis. ¡Falta un tres!
+
+13
+00:01:01.724 --> 00:01:08.204
+Truco: multiplica adentro por tres, y afuera por un tercio. Tres por un tercio es uno, así que no cambia nada.
+
+14
+00:01:09.584 --> 00:01:15.041
+Ahora sí, integras: la u queda a la cuarta, entre cuatro. Y no olvides el un tercio de afuera.
+
+15
+00:01:15.221 --> 00:01:21.437
+Tres por cuatro, doce. Regresas la u, y listo: tres equis menos cinco, a la cuarta, entre doce. Más ce.
+
+16
+00:01:23.467 --> 00:01:29.329
+Ejercicio nueve: dos equis cuadrada menos seis, al cubo, por equis. La caja es lo del paréntesis.
+
+17
+00:01:29.509 --> 00:01:35.414
+De u, es cuatro equis, de equis. La equis ya la tienes: solo falta el cuatro. Pones un cuarto afuera.
+
+18
+00:01:36.394 --> 00:01:42.597
+Integras: la u queda a la cuarta, entre cuatro. Y cuatro por cuatro, dieciséis. Regresas la u, y más ce.
+
+19
+00:01:44.627 --> 00:01:47.481
+Mucho cuidado: si falta un número, lo arreglas.
+
+20
+00:01:47.661 --> 00:01:52.186
+Pero si falta una equis, no se puede. Las equis nunca salen de la integral.
+
+21
+00:01:54.016 --> 00:01:59.473
+Mira el ejercicio ocho. Es igual al nueve, pero sin la equis de afuera. Aquí el truco no sirve.
+
+22
+00:01:59.653 --> 00:02:03.636
+¿Qué haces? Desarrollas el cubo, e integras término por término.
+
+23
+00:02:06.066 --> 00:02:09.282
+¿Y cómo sabes cuál es la u? Búscala en tres lugares.
+
+24
+00:02:09.463 --> 00:02:11.933
+Adentro de un paréntesis con exponente.
+
+25
+00:02:12.113 --> 00:02:13.622
+Adentro de una raíz.
+
+26
+00:02:13.802 --> 00:02:15.573
+O abajo, en una división.
+
+27
+00:02:15.754 --> 00:02:20.784
+Luego derívala. Si te da lo que está afuera, sin contar los números, ¡la encontraste!
+
+28
+00:02:22.614 --> 00:02:28.220
+Ejercicio veinticuatro: equis cúbica, entre equis a la cuarta más dos. Prueba con lo de abajo.
+
+29
+00:02:28.400 --> 00:02:33.515
+De u, es cuatro equis cúbica, de equis. Solo falta un cuatro: pones un cuarto afuera.
+
+30
+00:02:33.695 --> 00:02:39.962
+Queda de u, entre u. ¡Es la del logaritmo! Un cuarto, de logaritmo natural de, equis a la cuarta más dos. Más ce.
+
+31
+00:02:42.192 --> 00:02:45.430
+¡Te toca! Primer reto: dos equis más uno, a la cuarta.
+
+32
+00:02:53.710 --> 00:02:59.935
+La u es dos equis más uno. Falta un dos, así que va un medio afuera. Queda, a la quinta, entre diez. Más ce.
+
+33
+00:03:01.965 --> 00:03:05.374
+Segundo: equis cuadrada, entre equis cúbica menos dos.
+
+34
+00:03:14.654 --> 00:03:22.628
+Escoge lo de abajo. Falta un tres, así que va un tercio afuera. Queda un tercio, de logaritmo natural de, equis cúbica menos dos. Más ce.
+
+35
+00:03:24.658 --> 00:03:30.456
+Tercero: tres equis cuadrada, entre la raíz de equis cúbica más cuatro. Si quieres, ponle pausa.
+
+36
+00:03:40.736 --> 00:03:47.665
+Escoge lo de adentro de la raíz. Aquí no falta ningún número. Queda dos veces la raíz, de equis cúbica más cuatro. Más ce.
+
+37
+00:03:49.695 --> 00:03:53.509
+Último: equis cuadrada más uno, al cuadrado. Fíjate muy bien.
+
+38
+00:04:02.789 --> 00:04:09.162
+¡Era trampa! Su huella sería dos equis, y afuera no hay ninguna equis. Desarrollas, y vas término por término.
+
+39
+00:04:11.593 --> 00:04:16.899
+Recuerda: busca la caja, busca su huella, arregla el número que falte, y regresa a equis.
+
+40
+00:04:17.079 --> 00:04:20.190
+En el siguiente video: las exponenciales. ¡Nos vemos!
