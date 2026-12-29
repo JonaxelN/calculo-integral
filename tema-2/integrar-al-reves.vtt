@@ -1,0 +1,169 @@
+WEBVTT
+
+1
+00:00:00.600 --> 00:00:03.860
+¿Sabes qué es una integral? Es una derivada, en reversa.
+
+2
+00:00:04.040 --> 00:00:06.681
+Derivas equis cuadrada, y te da dos equis.
+
+3
+00:00:06.861 --> 00:00:11.251
+Ahora ponle reversa: integras dos equis, y regresas a equis cuadrada.
+
+4
+00:00:12.681 --> 00:00:16.772
+¿Y ese símbolo tan raro? Es una letra ese, estirada. Ese, de suma.
+
+5
+00:00:16.952 --> 00:00:23.696
+¿Te acuerdas de los pedacitos que subes en la rampa, los de ye? Si los juntas todos, recuperas la altura completa.
+
+6
+00:00:23.876 --> 00:00:26.835
+Por eso, la integral de todos los de ye, es ye.
+
+7
+00:00:28.665 --> 00:00:33.467
+Pero hay un detalle. Estas tres rampas tienen exactamente la misma inclinación.
+
+8
+00:00:33.647 --> 00:00:40.299
+Las tres tienen la misma derivada: dos equis. Entonces, al ir en reversa, no sabes a qué altura empezó la tuya.
+
+9
+00:00:40.479 --> 00:00:46.107
+A ese número que no conoces, le llamamos ce. Por eso siempre escribes: más ce. ¡Que no se te olvide!
+
+10
+00:00:47.737 --> 00:00:54.964
+Vamos con la regla que más vas a usar. Para derivar una potencia: multiplicas por el exponente, y luego le restas uno.
+
+11
+00:00:55.144 --> 00:01:00.942
+En reversa, todo es al revés: primero le sumas uno, y luego divides entre ese número nuevo.
+
+12
+00:01:02.572 --> 00:01:07.399
+Por ejemplo, equis cúbica. Tres más uno, cuatro. Y divides entre cuatro. Más ce.
+
+13
+00:01:07.579 --> 00:01:13.714
+¿Cómo sabes si está bien? ¡Derívalo! El cuatro baja, se cancela con el de abajo, y regresas a equis cúbica.
+
+14
+00:01:15.345 --> 00:01:20.268
+Ejercicio dos de tu guía. Hay sumas y restas, así que vas término por término.
+
+15
+00:01:20.448 --> 00:01:24.496
+Tres equis cúbica, se vuelve tres equis a la cuarta, entre cuatro.
+
+16
+00:01:24.676 --> 00:01:28.380
+Cuatro equis cuadrada, se vuelve cuatro equis cúbica, entre tres.
+
+17
+00:01:28.560 --> 00:01:34.721
+Menos ocho equis, se vuelve menos ocho equis cuadrada, entre dos. O sea, menos cuatro equis cuadrada.
+
+18
+00:01:34.901 --> 00:01:38.758
+Y el nueve solito, gana una equis. Al final, un solo más ce.
+
+19
+00:01:38.938 --> 00:01:43.627
+Ojo: tu guía trae mal los dos términos de en medio. Esta es la respuesta correcta.
+
+20
+00:01:45.657 --> 00:01:50.410
+A veces la potencia viene disfrazada. Antes de integrar, quítale el disfraz.
+
+21
+00:01:50.590 --> 00:01:54.319
+Si la equis está abajo, súbela, y el exponente cambia de signo.
+
+22
+00:01:54.499 --> 00:01:58.996
+Si es una raíz, conviértela en fracción. Raíz de equis, es equis a la un medio.
+
+23
+00:01:59.176 --> 00:02:04.057
+Y en la raíz cúbica de equis cuadrada, el dos va arriba, y el tres abajo: dos tercios.
+
+24
+00:02:05.687 --> 00:02:10.503
+Ejercicio tres: uno entre equis a la siete. Súbela: equis a la menos siete.
+
+25
+00:02:10.684 --> 00:02:14.817
+Menos siete, más uno, es menos seis. Y divides entre menos seis.
+
+26
+00:02:14.998 --> 00:02:19.579
+Regrésala abajo, y listo: menos uno, entre seis equis a la seis, más ce.
+
+27
+00:02:21.210 --> 00:02:26.944
+Ejercicio uno: equis a la tres quintos. Súmale uno, que son cinco quintos. Te da ocho quintos.
+
+28
+00:02:27.124 --> 00:02:31.642
+Y dividir entre ocho quintos, es multiplicar por cinco octavos. Más ce.
+
+29
+00:02:33.272 --> 00:02:37.417
+Pero hay una excepción: uno entre equis. Su exponente es menos uno.
+
+30
+00:02:37.598 --> 00:02:41.412
+Si le sumas uno, te da cero. ¡Y no puedes dividir entre cero!
+
+31
+00:02:41.592 --> 00:02:46.460
+Para esa, la respuesta es: logaritmo natural, del valor absoluto de equis. Más ce.
+
+32
+00:02:47.440 --> 00:02:53.429
+Así sale el ejercicio catorce. Ocho entre equis: el ocho se queda afuera, y lo demás es logaritmo.
+
+33
+00:02:55.460 --> 00:02:59.273
+¡Te toca! Son cuatro retos. Primero: integra equis a la cuarta.
+
+34
+00:03:04.553 --> 00:03:06.958
+Equis a la quinta, entre cinco. Más ce.
+
+35
+00:03:08.589 --> 00:03:11.125
+Segundo: integra seis equis cuadrada.
+
+36
+00:03:16.406 --> 00:03:20.839
+Seis equis cúbica entre tres. Se simplifica a dos equis cúbica. Más ce.
+
+37
+00:03:22.469 --> 00:03:27.924
+Tercero, con disfraz: cinco entre equis cúbica. Si necesitas más tiempo, ponle pausa.
+
+38
+00:03:36.205 --> 00:03:41.384
+Es cinco, por equis a la menos tres. Queda menos cinco, entre dos equis cuadrada. Más ce.
+
+39
+00:03:43.414 --> 00:03:45.183
+Último: la raíz de equis.
+
+40
+00:03:53.464 --> 00:03:59.326
+Es equis a la un medio. Más uno, da tres medios. Queda dos tercios, de equis a la tres medios. Más ce.
+
+41
+00:04:01.356 --> 00:04:06.493
+Recuerda: quita el disfraz, suma uno, divide, y pon más ce. Y para revisar, deriva.
+
+42
+00:04:06.673 --> 00:04:11.319
+En el siguiente video: qué hacer cuando hay una función, adentro de otra. ¡Nos vemos!
