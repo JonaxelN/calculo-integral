@@ -34,3 +34,9 @@ main h2{color:#fff;font-size:22px;font-weight:800;margin:28px 0 0}main h2+p{colo
 .volver{display:inline-block;margin-top:14px;color:#FFE14D;font-weight:600;padding:12px 0}.volver:focus-visible{outline:4px solid #fff;outline-offset:3px}
 .ops button{font-size:clamp(18px,4.8vw,22px)}
 @media(max-width:600px){.f{font-size:clamp(18px,5.7vw,32px)}.nivel .h{font-size:clamp(17px,5vw,22px)}.nivel .h .katex{white-space:nowrap}.paso .g{font-size:clamp(16px,4.7vw,25px)}}
+.caja,.tocar [data-i]{border-radius:8px;padding:.12em .22em;margin:0 .08em}.caja{background:#FFE14D}
+.tocar{padding:16px 0!important}.tocar [data-i]{background:#DCEBEE;box-shadow:0 0 0 2px #0E6070;cursor:pointer;padding:.12em .34em;margin:0 .16em}.tocar .mfrac [data-i]{padding-block:0}
+@media(hover:hover){.tocar [role]:hover{background:#FFE14D}}.tocar [role]:focus-visible{outline:4px solid #FF6B4A;outline-offset:3px}
+.tocar .ok{background:#BDF0C8;cursor:default}.tocar .no{background:#FFC9C2;box-shadow:0 0 0 2px #B3261E;cursor:default}.tocar .nada{cursor:default}
+.tocar{font-size:clamp(20px,5.9vw,46px)}.tocar [data-i]{position:relative}.tocar [data-i]::after{content:"";position:absolute;inset:-9px -4px}
+@media(max-width:600px){.tocar [data-i]{padding-inline:.24em;margin:0 .06em}.ops.ancha{grid-template-columns:minmax(0,1fr);gap:10px}.ops.ancha button{min-height:60px;padding-block:8px}}

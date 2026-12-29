@@ -1,6 +1,6 @@
 // Motor de los juegos del módulo 2. Cada juego define JUEGO en su datos.js.
 {const m=document.getElementById('m'),top_=document.getElementById('top'),$=i=>document.getElementById(i);
-const K=s=>window.katex?katex.renderToString(s,{throwOnError:false}):s,KD=s=>K('\\displaystyle '+s);
+const K=s=>window.katex?katex.renderToString(s,{throwOnError:false,trust:true,strict:'ignore'}):s,KD=s=>/^\\text\{[^{}]*\}$/.test(s)?s.slice(6,-1):K('\\displaystyle '+s);
 const txt=s=>s.replace(/\$([^$]+)\$/g,(_,x)=>K(x));
 const J=JUEGO,{guia:G,nuevos:N}=J,RO=J.ronda,PAS=G.reduce((a,e)=>a+e.p.length,0);
 const final=e=>e.fin||e.p[e.p.length-1][1][0][0];
@@ -26,11 +26,14 @@ function ini(){barra();sube(0);m.innerHTML=`<h1>${J.titulo}</h1><p>${J.intro}</p
  $('b1').onclick=iniRonda;$('b2').onclick=iniGuia;$('b3').onclick=()=>ve({v:'lista'});$('b4').onclick=()=>ve({v:'lista',b:1})}
 // --- Ronda rápida
 function nueva(){S.r=null;S.ops=mez(S.cola[0][2].map((_,i)=>i));S.t=RO.seg;pinta()}
-const expr=q=>q[0]==='d'?q[1]:R`\int ${q[1]}\,dx`;
+const expr=q=>q[0]==='d'||q[1].startsWith('\\int')?q[1]:R`\int ${q[1]}\,dx`;
+// Los tipos en RO.tocar se contestan tocando un pedazo de la fórmula, marcado con \htmlData{i=n}{...}
+const toca=q=>RO.tocar?.includes(q[0]);
 function ronda(){const q=S.cola[0],o=q[2],ya=S.r!=null;sube(S.hechas/RO.n);barra(`${S.hechas} de ${RO.n}`,S.racha>1?`Racha: ${S.racha}`:'');
- m.innerHTML=`<div class="q"><p>${RO.texto[q[0]]}</p><div class="f">${K(expr(q))}</div></div>${B.sin?'':'<div id="t"><div></div></div>'}
- <div class="ops">${S.ops.map(i=>`<button data-i="${i}" ${ya?'disabled':''} class="${ya?(i===0?'ok':i===S.r?'no':''):''}">${KD(o[i])}</button>`).join('')}</div>
+ m.innerHTML=`<div class="q"><p>${RO.texto[q[0]]}</p><div class="f ${toca(q)?'tocar':''}">${K(expr(q))}</div></div>${B.sin?'':'<div id="t"><div></div></div>'}
+ ${toca(q)?'':`<div class="ops ${RO.ancha?.includes(q[0])?'ancha':''}">${S.ops.map(i=>`<button data-i="${i}" ${ya?'disabled':''} class="${ya?(i===0?'ok':i===S.r?'no':''):''}">${KD(o[i])}</button>`).join('')}</div>`}
  ${ya?`<div id="fb" class="${S.r===0?'':'mal'}" role="status"><b>${S.r===0?'¡Bien!':S.r<0?'Se acabó el tiempo':'Todavía no'}</b>${q[3]}${S.r===0?'':' Te la vuelvo a preguntar al final.'}<br><button id="sig">Siguiente</button></div>`:''}`;
+ if(toca(q))m.querySelectorAll('.tocar [data-i]').forEach(x=>{const i=+x.dataset.i;if(ya){x.classList.add(i===0?'ok':i===S.r?'no':'nada');return}x.setAttribute('role','button');x.tabIndex=0;x.setAttribute('aria-label','Pedazo '+(i+1));x.onclick=()=>resp(i);x.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();resp(i)}}});
  if(ya){$('sig').onclick=()=>{S.cola.shift();if(S.r!==0)S.cola.push(q);S.cola.length?nueva():acaba('r',S.bien,RO.n)};$('sig').focus({preventScroll:true});$('fb').scrollIntoView({block:'nearest'});return}
  m.querySelectorAll('.ops button').forEach(b=>b.onclick=()=>resp(+b.dataset.i));
  if(!B.sin){const ba=$('t').firstChild,ver=()=>ba.style.width=S.t/RO.seg*100+'%';ver();reloj=setInterval(()=>{if(document.hidden)return;S.t-=.1;ver();if(S.t<=0)resp(-1)},100)}}
@@ -61,7 +64,7 @@ function sol(){const b=S.b,e=(b?N:G)[S.e],P=e.s,n=P.length,k=S.k;sube(k/n);barra
  if(S.de)$('reg').onclick=()=>ve(S.de);else $('lis').onclick=()=>ve({v:'lista',b})}
 function acaba(n,b,de){B[n]=Math.max(B[n]||0,b);guarda();ve({v:'fin',n,b,de,fallos:S.fallos||[]})}
 function fin(){sube(1);barra();const {n,b,de,fallos}=S;m.innerHTML=`<div class="fin">${b} de ${de}</div><h1>${b===de?'¡Perfecto!':b>=de*.75?'¡Muy bien!':'Otra vuelta y sale mejor.'}</h1><p>Aciertos a la primera.${fallos.length?' Repasa estas:':''}</p>
- ${fallos.map(q=>`<div class="rep"><span>${K(expr(q))}</span><span>${K((q[0]==='d'?'= ':'\\to ')+q[2][0])}</span></div>`).join('')}<div class="fila"><button class="uno" id="a">${n==='r'?'Ir a paso a paso':'Ir a los ejercicios nuevos'}</button><button id="o">Jugar otra vez</button><button id="b">Volver al inicio</button></div>`;
+ ${fallos.map(q=>`<div class="rep"><span>${K(expr(q))}</span><span>${KD((q[0]==='d'?'= ':q[2][0].startsWith('\\text')?'':'\\to ')+q[2][0])}</span></div>`).join('')}<div class="fila"><button class="uno" id="a">${n==='r'?'Ir a paso a paso':'Ir a los ejercicios nuevos'}</button><button id="o">Jugar otra vez</button><button id="b">Volver al inicio</button></div>`;
  $('a').onclick=n==='r'?iniGuia:()=>ve({v:'lista',b:1});$('o').onclick=n==='r'?iniRonda:iniGuia;$('b').onclick=()=>ve({v:'ini'})}
 addEventListener('keydown',e=>{if(e.key>='1'&&e.key<='4'){const b=m.querySelectorAll('.ops button')[e.key-1];if(b&&!b.disabled)b.click()}});
 pinta()}

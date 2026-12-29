@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Caza la huella</title>
+<meta name="description" content="Juego para practicar integrales con cambio de variable: toca la caja, encuentra su huella y decide qué número falta.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;600;800;900&display=swap">
+<link rel="stylesheet" href="../estilo.css">
+<style>
+header{background:linear-gradient(#9AD6D0,#FFE9C2)}
+#quien{transition:transform .7s ease-out}.hu{opacity:.28;transition:opacity .4s}.hu.si{opacity:1}
+#tapa{transition:transform .6s;transform-box:fill-box;transform-origin:left bottom}.abre #tapa{transform:translate(-14px,-30px) rotate(-28deg)}
+#sale{opacity:0;transition:opacity .5s}.abre #sale{opacity:1}
+@media(prefers-reduced-motion:reduce){#quien,.hu,#tapa,#sale{transition:none}}
+</style></head><body>
+<header><div id="top"></div><svg id="esc" viewBox="0 0 800 270" role="img" aria-label="Una exploradora sigue huellas en el desierto hasta una caja. Cada acierto la acerca."></svg></header>
+<main id="m"></main>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script src="datos.js"></script><script src="../motor.js"></script></body></html>
