@@ -34,6 +34,10 @@ label{color:#fff;display:flex;gap:10px;align-items:center;min-height:44px}input{
 .fin{font-size:clamp(56px,14vw,96px);font-weight:900;color:var(--sol);line-height:1}
 .rep{background:#fff;border-radius:16px;padding:14px 18px;margin:0 0 10px;display:flex;flex-wrap:wrap;gap:4px 20px;align-items:center}.rep span{font-size:20px}
 .fila{display:flex;flex-wrap:wrap;gap:12px;margin-top:18px}
+.paso{background:#fff;border-radius:16px;padding:14px 18px;margin-top:12px}.paso b{display:block;font-weight:800;font-size:18px}.paso .g{font-size:clamp(15px,4.2vw,25px);overflow-x:auto;overflow-y:hidden;padding:10px 0 6px;text-align:center}.paso p{margin:4px 0 0}
+.paso.ult{background:#BDF0C8}.paso.pend{background:var(--sol)}.paso button{margin-top:12px;background:var(--ink);color:#fff}
+.nivel .h{font-size:22px;display:block;margin-top:8px;overflow-x:auto;overflow-y:hidden;padding:4px 0}
+main h2{color:#fff;font-size:22px;font-weight:800;margin:28px 0 0}main h2+p{color:#fff;margin:4px 0 0}
 </style></head><body>
 <header><div id="top"></div>
 <svg id="esc" viewBox="0 0 800 270" role="img" aria-label="Patinador subiendo una rampa">
@@ -84,7 +88,7 @@ const E2=[
  ['¿Cuál es el diferencial?',[[R`dy=\dfrac{5}{(x+1)^2}\sec^2\!\left(\dfrac{2x-3}{x+1}\right)dx`],[R`dy=\sec^2\!\left(\dfrac{2x-3}{x+1}\right)dx`,'Derivaste la caja, pero falta multiplicar por u′.'],[R`dy=\dfrac{5}{(x+1)^2}\tan^2\!\left(\dfrac{2x-3}{x+1}\right)dx`,'La derivada de tangente es secante al cuadrado.']]]],
  nota:R`Ojo: la guía impresa pone $(x-1)^2$ abajo, pero es una errata. Lo correcto es $(x+1)^2$.`},
 {n:8,f:R`y=\dfrac{3}{(2x^2-x)^3}`,p:[
- ['Conviene reescribirla. ¿Cómo queda?',[[R`y=3(2x^2-x)^{-3}`],[R`y=3(2x^2-x)^{3}`,'Al subir una potencia, el exponente cambia de signo.'],[R`y=\tfrac13(2x^2-x)^{-3}`,'El 3 ya estaba arriba, así que se queda igual.']]],
+ ['Lo de afuera es c/v. Como atajo, sube el paréntesis. ¿Cómo queda?',[[R`y=3(2x^2-x)^{-3}`],[R`y=3(2x^2-x)^{3}`,'Al subir una potencia, el exponente cambia de signo.'],[R`y=\tfrac13(2x^2-x)^{-3}`,'El 3 ya estaba arriba, así que se queda igual.']]],
  [R`Ahora es una potencia con $u=2x^2-x$. ¿Cuánto vale $u'$?`,[[R`4x-1`],[R`4x`,'Falta derivar el −x.'],[R`2x-1`,R`Al derivar $2x^2$ el exponente baja multiplicando: 2 por 2.`]]],
  ['¿Cuál es el diferencial?',[[R`dy=\dfrac{9-36x}{(2x^2-x)^4}\,dx`],[R`dy=\dfrac{9-36x}{(2x^2-x)^2}\,dx`,'Al exponente se le resta uno: −3 − 1 = −4.'],[R`dy=\dfrac{-9}{(2x^2-x)^4}\,dx`,'Falta multiplicar por u′ = 4x − 1.']]]]},
 {n:10,f:R`y=\ln\sqrt{3x^2+2x}`,p:[
@@ -96,6 +100,37 @@ const E2=[
  [R`Con $u=\frac{x}{x-5}$, ¿cuánto vale $u'$?`,[[R`\dfrac{-5}{(x-5)^2}`],[R`\dfrac{5}{(x-5)^2}`,'Revisa el signo: 1(x−5) − x(1) = −5.'],[R`1`,'No se deriva arriba y abajo por separado.']]],
  [R`Usa $\dfrac{-u'}{\sqrt{1-u^2}}$. ¿Cómo queda?`,[[R`dy=\dfrac{5}{|x-5|\sqrt{25-10x}}\,dx`],[R`dy=\dfrac{-5}{|x-5|\sqrt{25-10x}}\,dx`,'Menos por menos da más.'],[R`dy=\dfrac{5}{\sqrt{25-10x}}\,dx`,R`Falta $|x-5|$: aparece al simplificar $(x-5)^2$ con la raíz.`]]]],
  nota:R`La guía lo escribe como $(x-5)$ sin valor absoluto. En tu examen, usa la forma que pida tu profe.`}];
+// --- Soluciones: por ejercicio, pasos [pregunta, respuesta, explicación]. El último paso usa la respuesta final del nivel 2.
+const SOL={
+2:[['¿Cuál es la última operación? ¿Qué fórmula toca?',R`d\left(\frac{u}{v}\right)=\frac{v\,u'-u\,v'}{v^2}\,dx`,'Lo último es dividir, y hay x arriba y abajo.'],
+ [R`¿Quién es $u$, quién es $v$ y cuánto valen sus derivadas?`,R`\begin{aligned}u&=3x^2-4x & u'&=6x-4\\v&=2x-4 & v'&=2\end{aligned}`,R`$u$ es lo de arriba y $v$ es lo de abajo.`],
+ ['Mételos en la fórmula. ¿Cómo queda?',R`dy=\frac{(2x-4)(6x-4)-(3x^2-4x)(2)}{(2x-4)^2}\,dx`,'Empieza por el de abajo, y en medio va una resta.'],
+ ['Multiplica lo de arriba. ¿Qué te da?',R`\begin{aligned}&(12x^2-32x+16)-(6x^2-8x)\\&=6x^2-24x+16\end{aligned}`,'El menos cambia el signo de todo el segundo paréntesis: −8x pasa a +8x.'],
+ ['Junta todo. ¿Cuál es el diferencial?',0,'Abajo se queda igual, al cuadrado, y al final va dx.']],
+5:[['¿Cuál es la última operación? ¿Qué fórmula toca?',R`d(\tan u)=\sec^2u\cdot u'\,dx`,'Lo último es sacar tangente. La división está adentro.'],
+ [R`Tapa lo de adentro. ¿Quién es $u$ y qué fórmula necesita?`,R`u=\frac{2x-3}{x+1}\;\Rightarrow\; d\left(\tfrac{u}{v}\right)`,R`Segunda capa: ahora sí toca la división.`],
+ [R`Deriva esa división. ¿Cuánto vale $u'$?`,R`\begin{aligned}u'&=\frac{(x+1)(2)-(2x-3)(1)}{(x+1)^2}\\&=\frac{2x+2-2x+3}{(x+1)^2}=\frac{5}{(x+1)^2}\end{aligned}`,'Las 2x se cancelan, y −(−3) se vuelve +3.'],
+ [R`Multiplica la caja por $u'$. ¿Cuál es el diferencial?`,0,'Lo de adentro de la secante se queda sin tocar.']],
+8:[['¿Cuál es la última operación? ¿Qué fórmula toca?',R`d\left(\frac{c}{v}\right)=\frac{-c\cdot v'}{v^2}\,dx`,'Lo último es dividir, y arriba solo hay un número.'],
+ [R`¿Quién es $c$ y quién es $v$?`,R`c=3\qquad v=(2x^2-x)^3`,R`$v$ es todo lo de abajo, con todo y el cubo.`],
+ [R`Ahora mira solo $v$: lo de afuera es el cubo. ¿Cuánto vale $v'$?`,R`v'=3(2x^2-x)^2(4x-1)`,'El 3 baja, al exponente le quitas 1 y multiplicas por la derivada de adentro.'],
+ ['Mételos en la fórmula. ¿Cómo queda?',R`dy=\frac{-3\cdot3(2x^2-x)^2(4x-1)}{(2x^2-x)^6}\,dx`,'Abajo, el cubo al cuadrado es potencia 6, porque 3 × 2 = 6.'],
+ ['Cancela los paréntesis repetidos. ¿Cuántos quedan?',R`dy=\frac{-9(4x-1)}{(2x^2-x)^4}\,dx`,'Hay 2 arriba y 6 abajo. Se van 2 y quedan 4 abajo.'],
+ ['Multiplica el −9. ¿Cuál es el diferencial?',0,'−9 por 4x es −36x, y −9 por −1 es +9.']],
+10:[['¿Cuál es la última operación? ¿Qué fórmula toca?',R`d(\ln u)=\frac{u'}{u}\,dx`,'Lo último es sacar logaritmo. La raíz está adentro.'],
+ ['Antes de derivar, quita la raíz. ¿Cómo queda?',R`y=\ln(3x^2+2x)^{\frac12}=\tfrac12\ln(3x^2+2x)`,'La raíz es exponente ½, y en un logaritmo el exponente pasa al frente.'],
+ [R`¿Quién es $u$ y cuánto vale $u'$?`,R`u=3x^2+2x\qquad u'=6x+2`,'Ya sin raíz, lo de adentro es un polinomio.'],
+ ['Mételos en la fórmula, sin olvidar el ½.',R`dy=\frac12\cdot\frac{6x+2}{3x^2+2x}\,dx`,'El ½ solo espera al frente.'],
+ ['Simplifica. ¿Cuál es el diferencial?',0,'La mitad de 6x + 2 es 3x + 1.']],
+6:[['¿Cuál es la última operación? ¿Qué fórmula toca?',R`d(\arccos u)=\frac{-u'}{\sqrt{1-u^2}}\,dx`,'Lo último es sacar arcocoseno. Fíjate en el menos.'],
+ [R`Tapa lo de adentro y derívalo. ¿Cuánto vale $u'$?`,R`\begin{aligned}u&=\frac{x}{x-5}\\u'&=\frac{(x-5)(1)-x(1)}{(x-5)^2}=\frac{-5}{(x-5)^2}\end{aligned}`,'Es una división: x − 5 − x deja solo −5.'],
+ [R`Haz aparte lo de la raíz. ¿Cuánto es $1-u^2$?`,R`\begin{aligned}1-\frac{x^2}{(x-5)^2}&=\frac{(x-5)^2-x^2}{(x-5)^2}\\&=\frac{25-10x}{(x-5)^2}\end{aligned}`,R`$(x-5)^2=x^2-10x+25$, y las $x^2$ se cancelan.`],
+ ['Sácale raíz. ¿Cómo queda?',R`\sqrt{1-u^2}=\frac{\sqrt{25-10x}}{|x-5|}`,R`La raíz de $(x-5)^2$ es $|x-5|$, porque una raíz nunca da negativo.`],
+ ['Mete todo en la fórmula. ¿Cómo queda?',R`dy=\frac{5}{(x-5)^2}\cdot\frac{|x-5|}{\sqrt{25-10x}}\,dx`,'Menos por menos da más. Dividir entre una fracción es multiplicar por su volteada.'],
+ ['Cancela. ¿Cuál es el diferencial?',0,R`Arriba hay un $|x-5|$ y abajo hay dos: se va uno y queda uno.`]]};
+const ATAJO={8:['Otro camino: subir el paréntesis','Da lo mismo y es más corto. Sirve cuando arriba hay solo un número y abajo una potencia.',
+ [['Sube lo de abajo: el exponente cambia de signo.',R`y=3(2x^2-x)^{-3}`],['Deriva como potencia: −3 baja, y −3 − 1 = −4.',R`dy=-9(2x^2-x)^{-4}(4x-1)\,dx`],['Regresa el paréntesis abajo.',R`dy=\frac{9-36x}{(2x^2-x)^4}\,dx`]]]};
+const final=e=>e.p[2][1][0][0];
 // --- Rampa
 const X=t=>60+t*680,Y=t=>260-200*t*t;let d='';for(let i=0;i<=40;i++)d+=` L${X(i/40)} ${Y(i/40)}`;
 document.getElementById('ramp').setAttribute('d','M-2000 300 V260'+d+' H3000 V300Z');document.getElementById('filo').setAttribute('d','M'+d.slice(2));
@@ -109,14 +144,26 @@ const mez=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.ran
 const N1=12,SEG=15;let reloj=0;const para=()=>{clearInterval(reloj);reloj=0};
 const $=i=>document.getElementById(i);
 const barra=(a,b)=>{top_.innerHTML=a?`<span>${a}</span><span>${b}</span><button id="salir">Salir</button>`:'';if(a)$('salir').onclick=()=>{S={v:'ini'};pinta()}};
-const pinta=()=>{para();({ini,n1,n2,fin})[S.v]()};
+const pinta=()=>{para();({ini,n1,n2,fin,sols,sol})[S.v]()};
 function ini(){barra();sube(0);m.innerHTML=`<h1>Rampa del diferencial</h1><p>Cada acierto te sube por la rampa. Primero aprende a reconocer la fórmula, y luego resuelve.</p>
 <button class="nivel uno" id="b1"><b>Nivel 1: ¿Qué fórmula uso?</b><span>${N1} funciones. Solo elige la fórmula, no resuelvas nada.</span>${B.n1!=null?`<i>Tu récord: ${B.n1} de ${N1} a la primera</i>`:''}</button>
 <button class="nivel" id="b2"><b>Nivel 2: Resuélvelo</b><span>Ejercicios 2, 5, 6, 8 y 10 de la guía, paso a paso.</span>${B.n2!=null?`<i>Tu récord: ${B.n2} de 15 pasos a la primera</i>`:''}</button>
+<button class="nivel" id="b3"><b>Soluciones</b><span>Los 5 ejercicios del nivel 2 explicados. Piensa cada paso y luego destápalo.</span></button>
 <label for="cr"><input type="checkbox" id="cr" ${B.sin?'':'checked'}> Jugar el nivel 1 con reloj (${SEG} segundos)</label>`;
  $('cr').onchange=e=>{B.sin=!e.target.checked;guarda()};
  $('b1').onclick=()=>{S={v:'n1',cola:mez(Q.map((_,i)=>i)).slice(0,N1),hechas:0,bien:0,racha:0,fallos:[],r:null};nueva()};
- $('b2').onclick=()=>{S={v:'n2',e:0,p:0,bien:0,mal:[],r:null};nuevo2()}}
+ $('b2').onclick=()=>{S={v:'n2',e:0,p:0,bien:0,mal:[],r:null};nuevo2()};$('b3').onclick=()=>{S={v:'sols'};pinta()}}
+function sols(){sube(0);barra('Soluciones','');m.innerHTML=`<h1>Soluciones</h1><p>Elige el ejercicio que quieras ver paso a paso.</p>${E2.map((e,i)=>`<button class="nivel" data-e="${i}"><b>Ejercicio ${e.n}</b><span class="h">${K(e.f)}</span></button>`).join('')}`;
+ m.querySelectorAll('[data-e]').forEach(b=>b.onclick=()=>{S={v:'sol',e:+b.dataset.e,k:0};pinta();scrollTo(0,0)})}
+// S.k = pasos ya destapados; S.de = partida del nivel 2 a la que se regresa
+function sol(){const e=E2[S.e],P=SOL[e.n],n=P.length,k=S.k,at=ATAJO[e.n];sube(k/n);barra(`Ejercicio ${e.n} de la guía`,`${k} de ${n} pasos`);
+ m.innerHTML=`<div class="q"><p>Encuentra el diferencial de:</p><div class="f">${K(e.f)}</div></div>
+ ${P.slice(0,k).map(([t,f,x],i)=>`<div class="paso ${i===n-1?'ult':''}"><b>${i+1}. ${txt(t)}</b><div class="g">${K(R`\displaystyle `+(f||final(e)))}</div><p>${txt(x)}</p></div>`).join('')}
+ ${k<n?`<div class="paso pend" id="pend"><b>${k+1}. ${txt(P[k][0])}</b><p>Inténtalo en tu papel antes de destaparlo.</p><button id="ver">Ver este paso</button></div>`:`${e.nota?`<div class="paso"><p>${txt(e.nota)}</p></div>`:''}${at?`<h2>${at[0]}</h2><p>${at[1]}</p>${at[2].map(([t,f])=>`<div class="paso"><b>${t}</b><div class="g">${K(R`\displaystyle `+f)}</div></div>`).join('')}`:''}`}
+ <div class="fila">${S.de?'<button class="uno" id="reg">Regresar al nivel 2</button>':'<button id="lis">Ver otro ejercicio</button>'}${k===n?'<button id="otra">Tapar y repetir</button>':''}</div>`;
+ if(k<n)$('ver').onclick=()=>{S.k++;pinta();const b=$('ver')||$('otra');b.focus({preventScroll:true});m.querySelectorAll('.paso')[k].scrollIntoView({block:'nearest'});if($('pend'))$('pend').scrollIntoView({block:'nearest'})};
+ if($('otra'))$('otra').onclick=()=>{S.k=0;pinta();scrollTo(0,0)};
+ if(S.de)$('reg').onclick=()=>{S=S.de;pinta()};else $('lis').onclick=()=>{S={v:'sols'};pinta();scrollTo(0,0)}}
 function nueva(){S.r=null;const q=Q[S.cola[0]];S.ops=mez([q[1],...q[2]]);S.t=SEG;pinta()}
 function n1(){const i=S.cola[0],q=Q[i];sube(S.hechas/N1);barra(`${S.hechas} de ${N1}`,S.racha>1?`Racha: ${S.racha}`:'');
  m.innerHTML=`<div class="q"><p>¿Cuál es la última operación?</p><div class="f">${K(q[0])}</div></div>${B.sin?'':'<div id="t"><div></div></div>'}
@@ -130,7 +177,8 @@ function nuevo2(){S.r=null;S.mal=[];S.ops=mez([0,1,2]);pinta()}
 function n2(){const e=E2[S.e],[t,o]=e.p[S.p],h=S.e*3+S.p+(S.r===0?1:0);sube(h/15);barra(`Ejercicio ${e.n} de la guía`,`${S.e+1} de ${E2.length}`);
  m.innerHTML=`<div class="pasos" aria-hidden="true">${[0,1,2].map(i=>`<i class="${i<S.p||(i===S.p&&S.r===0)?'y':''}"></i>`).join('')}</div><div class="q"><div class="f">${K(e.f)}</div><p>${txt(t)}</p></div>
  <div class="ops una">${S.ops.map(i=>`<button data-i="${i}" ${S.r===0||S.mal.includes(i)?'disabled':''} class="${S.r===0&&i===0?'ok':S.mal.includes(i)?'no':''}">${K(o[i][0])}</button>`).join('')}</div>
- ${S.r==null?'':S.r===0?`<div id="fb" role="status"><b>${S.p===2?'¡Ejercicio resuelto!':'¡Bien!'}</b>${S.p===2&&e.nota?txt(e.nota)+'<br>':''}<button id="sig">${S.p<2?'Siguiente paso':S.e<E2.length-1?'Siguiente ejercicio':'Ver resultado'}</button></div>`:`<div id="fb" class="mal" role="status"><b>Pista</b>${txt(o[S.r][1])}</div>`}`;
+ ${S.r==null?'':S.r===0?`<div id="fb" role="status"><b>${S.p===2?'¡Ejercicio resuelto!':'¡Bien!'}</b>${S.p===2&&e.nota?txt(e.nota)+'<br>':''}<button id="sig">${S.p<2?'Siguiente paso':S.e<E2.length-1?'Siguiente ejercicio':'Ver resultado'}</button></div>`:`<div id="fb" class="mal" role="status"><b>Pista</b>${txt(o[S.r][1])}</div>`}<div class="fila"><button id="ayu">No me sale: ver la solución</button></div>`;
+ $('ayu').onclick=()=>{S={v:'sol',e:S.e,k:0,de:S};pinta();scrollTo(0,0)};
  m.querySelectorAll('.ops button').forEach(b=>b.onclick=()=>{const i=+b.dataset.i;S.r=i;if(i)S.mal.push(i);else if(!S.mal.length)S.bien++;pinta()});
  if($('fb'))$('fb').scrollIntoView({block:'nearest'});
  if(S.r===0){$('sig').focus({preventScroll:true});$('sig').onclick=()=>{if(S.p<2)S.p++;else{S.p=0;S.e++}S.e<E2.length?nuevo2():acaba('n2',S.bien,15)}}}
