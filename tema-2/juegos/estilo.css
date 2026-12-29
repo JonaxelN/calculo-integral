@@ -40,3 +40,4 @@ main h2{color:#fff;font-size:22px;font-weight:800;margin:28px 0 0}main h2+p{colo
 .tocar .ok{background:#BDF0C8;cursor:default}.tocar .no{background:#FFC9C2;box-shadow:0 0 0 2px #B3261E;cursor:default}.tocar .nada{cursor:default}
 .tocar{font-size:clamp(20px,5.9vw,46px)}.tocar [data-i]{position:relative}.tocar [data-i]::after{content:"";position:absolute;inset:-9px -4px}
 @media(max-width:600px){.tocar [data-i]{padding-inline:.24em;margin:0 .06em}.ops.ancha{grid-template-columns:minmax(0,1fr);gap:10px}.ops.ancha button{min-height:60px;padding-block:8px}}
+main>p a{color:#FFE14D;font-weight:600}.rep-l{display:inline-block;color:var(--ink);font-weight:600;padding:12px 0 0}

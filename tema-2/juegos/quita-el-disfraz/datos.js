@@ -2,7 +2,8 @@ const R=String.raw;
 // Ronda: [expresión, [correcta, distractores...], explicación]. En "d" se busca una expresión igual; en "i" y "l", la integral.
 const JUEGO={id:'c2-disfraz',titulo:'Quita el disfraz',
 intro:'Raíces y fracciones son potencias disfrazadas. Quítales el disfraz, suma 1, divide y no olvides + C.',
-ronda:{n:10,seg:20,que:'Potencias, integrales y logaritmos mezclados. Lo que falles regresa al final.',
+antes:'<p>¿Se complican las raíces y las fracciones? Practica primero <a href="../../../modulo-0/juegos/transformar/">Transformar</a>, sin reloj.</p>',
+ronda:{repaso:{d:'../../../modulo-0/juegos/transformar/'},n:10,seg:20,que:'Potencias, integrales y logaritmos mezclados. Lo que falles regresa al final.',
  toma:{d:5,i:3,l:2},texto:{d:'¿Cómo se ve sin disfraz?',i:'¿Cuál es la integral?',l:'¿Cuál es la integral?'},
  d:[
  [R`\dfrac{1}{x^4}`,[R`x^{-4}`,R`x^{4}`,R`x^{\frac14}`,R`-x^{4}`],'Si la x está abajo, súbela y el exponente cambia de signo.'],

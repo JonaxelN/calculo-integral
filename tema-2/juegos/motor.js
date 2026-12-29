@@ -15,7 +15,7 @@ const pinta=()=>{para();({ini,ronda,guia,fin,lista,sol})[S.v]()};
 const hechos=()=>B.n||[];
 const iniRonda=()=>{const c=Object.entries(RO.toma).flatMap(([g,k])=>mez(RO[g]).slice(0,k).map(q=>[g,...q]));S={v:'ronda',cola:mez(c),hechas:0,bien:0,racha:0,fallos:[],r:null};nueva();scrollTo(0,0)};
 const iniGuia=()=>{S={v:'guia',e:0,p:0,h:0,bien:0};paso();scrollTo(0,0)};
-function ini(){barra();sube(0);m.innerHTML=`<h1>${J.titulo}</h1><p>${J.intro}</p>
+function ini(){barra();sube(0);m.innerHTML=`<h1>${J.titulo}</h1><p>${J.intro}</p>${J.antes||''}
 <button class="nivel uno" id="b1"><b>Ronda rápida</b><span>${RO.que}</span>${B.r!=null?`<i>Tu récord: ${B.r} de ${RO.n} a la primera</i>`:''}</button>
 <button class="nivel" id="b2"><b>Paso a paso</b><span>Ejercicios ${G.map(e=>e.n).join(', ').replace(/, (\d+)$/,' y $1')} de la guía, con pistas.</span>${B.g!=null?`<i>Tu récord: ${B.g} de ${PAS} pasos a la primera</i>`:''}</button>
 <button class="nivel" id="b3"><b>Soluciones</b><span>Los ${G.length} ejercicios de la guía explicados. Piensa cada paso y luego destápalo.</span></button>
@@ -32,7 +32,7 @@ const toca=q=>RO.tocar?.includes(q[0]);
 function ronda(){const q=S.cola[0],o=q[2],ya=S.r!=null;sube(S.hechas/RO.n);barra(`${S.hechas} de ${RO.n}`,S.racha>1?`Racha: ${S.racha}`:'');
  m.innerHTML=`<div class="q"><p>${RO.texto[q[0]]}</p><div class="f ${toca(q)?'tocar':''}">${K(expr(q))}</div></div>${B.sin?'':'<div id="t"><div></div></div>'}
  ${toca(q)?'':`<div class="ops ${RO.ancha?.includes(q[0])?'ancha':''}">${S.ops.map(i=>`<button data-i="${i}" ${ya?'disabled':''} class="${ya?(i===0?'ok':i===S.r?'no':''):''}">${KD(o[i])}</button>`).join('')}</div>`}
- ${ya?`<div id="fb" class="${S.r===0?'':'mal'}" role="status"><b>${S.r===0?'¡Bien!':S.r<0?'Se acabó el tiempo':'Todavía no'}</b>${q[3]}${S.r===0?'':' Te la vuelvo a preguntar al final.'}<br><button id="sig">Siguiente</button></div>`:''}`;
+ ${ya?`<div id="fb" class="${S.r===0?'':'mal'}" role="status"><b>${S.r===0?'¡Bien!':S.r<0?'Se acabó el tiempo':'Todavía no'}</b>${q[3]}${S.r===0?'':' Te la vuelvo a preguntar al final.'}${S.r!==0&&RO.repaso?.[q[0]]?`<br><a class="rep-l" href="${RO.repaso[q[0]]}" target="_blank">Repasar esto</a>`:''}<br><button id="sig">Siguiente</button></div>`:''}`;
  if(toca(q))m.querySelectorAll('.tocar [data-i]').forEach(x=>{const i=+x.dataset.i;if(ya){x.classList.add(i===0?'ok':i===S.r?'no':'nada');return}x.setAttribute('role','button');x.tabIndex=0;x.setAttribute('aria-label','Pedazo '+(i+1));x.onclick=()=>resp(i);x.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();resp(i)}}});
  if(ya){$('sig').onclick=()=>{S.cola.shift();if(S.r!==0)S.cola.push(q);S.cola.length?nueva():acaba('r',S.bien,RO.n)};$('sig').focus({preventScroll:true});$('fb').scrollIntoView({block:'nearest'});return}
  m.querySelectorAll('.ops button').forEach(b=>b.onclick=()=>resp(+b.dataset.i));
