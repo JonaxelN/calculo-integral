@@ -1,0 +1,129 @@
+WEBVTT
+
+1
+00:00:00.600 --> 00:00:03.342
+Para el seno y el coseno, imagina una rueda.
+
+2
+00:00:03.522 --> 00:00:08.444
+Si derivas, avanzas: seno, coseno, menos seno, menos coseno, y otra vez seno.
+
+3
+00:00:08.625 --> 00:00:14.315
+Y si integras, vas en reversa. La integral de coseno, es seno. Y la de seno, es menos coseno.
+
+4
+00:00:16.346 --> 00:00:23.083
+Ejercicio cuarenta y cinco: seno de siete equis. La caja es siete equis, y falta un siete. Va un séptimo afuera.
+
+5
+00:00:23.863 --> 00:00:29.619
+La integral de seno es menos coseno. Queda, menos coseno de siete equis, entre siete. Más ce.
+
+6
+00:00:31.649 --> 00:00:36.188
+Ejercicio cincuenta y cuatro. La caja es lo que está adentro del coseno.
+
+7
+00:00:36.368 --> 00:00:42.401
+La huella es veintiún equis cuadrada, de equis. Compárala con lo que hay afuera: solo falta un siete.
+
+8
+00:00:43.181 --> 00:00:46.675
+Va un séptimo afuera, y el coseno se vuelve seno. Más ce.
+
+9
+00:00:48.705 --> 00:00:53.010
+Hay otras cuatro. Son las derivadas que ya conoces, leídas al revés.
+
+10
+00:00:53.490 --> 00:00:58.541
+Secante cuadrada, viene de tangente. Y secante por tangente, viene de secante.
+
+11
+00:00:58.721 --> 00:01:04.092
+Las que empiezan con ce, llevan un menos: cosecante cuadrada, y cosecante por cotangente.
+
+12
+00:01:06.522 --> 00:01:13.749
+Ejercicio cincuenta y tres. La caja es dos equis, y la huella ya está completa. Solo sobra el signo menos, que va afuera.
+
+13
+00:01:14.529 --> 00:01:21.546
+Pero la integral de cosecante cuadrada trae otro menos. Menos por menos, da más. Queda cotangente de dos equis. Más ce.
+
+14
+00:01:23.576 --> 00:01:26.750
+Ahora, la tangente. Su integral es un logaritmo.
+
+15
+00:01:26.930 --> 00:01:33.645
+Mira por qué: tangente es seno entre coseno. La caja es lo de abajo, y su huella está arriba, solo que con un menos.
+
+16
+00:01:34.625 --> 00:01:39.527
+Con cotangente pasa lo mismo, pero sin el menos. Queda logaritmo natural de seno.
+
+17
+00:01:41.557 --> 00:01:46.481
+A veces, la caja es la función trigonométrica. Mira el ejercicio diecisiete.
+
+18
+00:01:46.661 --> 00:01:53.376
+Lo de afuera es el cubo. Entonces, la caja es seno de cinco equis, y su huella es cinco, coseno de cinco equis.
+
+19
+00:01:54.156 --> 00:01:59.612
+Falta un cinco, así que va un quinto afuera. Queda seno a la cuarta, entre veinte. Más ce.
+
+20
+00:02:01.642 --> 00:02:08.976
+Aquí también hay disfraces. Uno entre seno, es cosecante. Uno entre coseno, es secante. Y uno entre secante, es coseno.
+
+21
+00:02:09.955 --> 00:02:16.500
+Así sale el ejercicio cincuenta y nueve: se convierte en cosecante cuadrada, y ya te sabes esa fórmula.
+
+22
+00:02:18.931 --> 00:02:25.967
+Ojo con el ejercicio cincuenta y siete: a tu guía le falta un uno adentro del logaritmo. Esta es la respuesta correcta.
+
+23
+00:02:28.397 --> 00:02:31.230
+¡Te toca! Primer reto: coseno de cuatro equis.
+
+24
+00:02:37.510 --> 00:02:40.960
+Coseno se vuelve seno, y divides entre cuatro. Más ce.
+
+25
+00:02:42.991 --> 00:02:45.675
+Segundo: secante cuadrada de cinco equis.
+
+26
+00:02:51.955 --> 00:02:54.973
+Viene de tangente. Y divides entre cinco. Más ce.
+
+27
+00:02:57.003 --> 00:02:59.643
+Tercero: equis, por seno de equis cuadrada.
+
+28
+00:03:08.924 --> 00:03:15.362
+La caja es equis cuadrada, y le falta un dos. Va un medio afuera, y seno se vuelve menos coseno. Más ce.
+
+29
+00:03:17.392 --> 00:03:22.700
+Último: coseno de equis, entre seno cuadrado de equis. Fíjate bien cuál es la caja.
+
+30
+00:03:32.980 --> 00:03:41.551
+¡Era trampa! La caja es el seno, y arriba está su huella. Es una potencia: sumas uno, y divides. Queda menos uno, entre seno de equis. Más ce.
+
+31
+00:03:43.782 --> 00:03:50.049
+Recuerda: busca la caja, ve en reversa, y cuidado con el signo. Y para revisar tu respuesta, deriva.
+
+32
+00:03:50.229 --> 00:03:54.106
+¡Terminaste los videos del módulo dos! Lo que sigue es practicar.
