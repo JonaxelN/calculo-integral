@@ -20,7 +20,18 @@ const regreso=()=>{const t=al(0,3),n0=al(2,8),k=al(2,9),[n,m]=raiz();
  if(t===1)return{f:k+N(n0),o:[[fr(k,X(n0))],[fr(1,k+X(n0)),`Solo baja la x. El ${k} no tiene exponente negativo.`],['-'+k+X(n0),'Negativo en el exponente no es número negativo.'],[k+X(n0),'El signo menos dice que la x va abajo.']],s:[[`El ${k} se queda arriba.`,`${k}\\cdot `+N(n0)],['El exponente es negativo: la x baja.',fr(k,X(n0))]]};
  if(t===2)return{f:X(n,m),o:[[rt(n,m)],[rt(m,n),'Está volteada: el de arriba va adentro y el de abajo es la raíz.'],[fr(1,rt(n,m)),'El exponente no es negativo: la x no baja.'],[fr(X(n),m),`El ${m} no divide a la x: es el número de la raíz.`]],s:[[`El de abajo, ${m}, es el número de la raíz.`,`\\sqrt[${m}]{x^{${n}}}`],...(m===2?[['El 2 de la raíz no se escribe.',rt(n,m)]]:[])]};
  return{f:N(n,m),o:[[fr(1,rt(n,m))],[rt(n,m),'El signo menos dice que va abajo.'],[fr(1,rt(m,n)),'La raíz está volteada: el de abajo es el número de la raíz.'],['-'+rt(n,m),'Negativo en el exponente no es número negativo.']],s:[['El exponente es negativo: la x va abajo.',fr(1,X(n,m))],['Es fracción: conviértela en raíz.',fr(1,rt(n,m))]]}};
-return{niveles:[
+return{id:'m0-transformar',titulo:'Transformar',intro:'Dos reglas, sin reloj y sin prisa.',
+reglas:[['¿Hay raíz? Vuélvela fracción','Lo de adentro va arriba; el número de la raíz, abajo.',R`\sqrt[3]{x^2}=x^{\frac23}`],['¿Está abajo? Súbela','El exponente cambia de signo.',R`\dfrac{1}{x^4}=x^{-4}`]],
+fin:'Ya sabes quitar el disfraz y volver a ponerlo. Ahora úsalo en las integrales.',ir:'<a class="ir" href="../../../tema-2/juegos/quita-el-disfraz/">Ir a Quita el disfraz</a>',
+papel:'Copia cada uno, transfórmalo y luego destapa. En los últimos tres vas al revés: de potencia a raíz o fracción.',
+escena(svg){// Escalera de 20 escalones
+const X=i=>70+i*33,Y=i=>246-i*8.4;let d='M-2000 300V252H53';for(let i=1;i<=20;i++)d+=`V${Y(i)}H${X(i)+(i===20?3000:16.5)}`;
+let e='<circle cx="190" cy="92" r="46" fill="#FFF1D6"/><path d="M-2000 210Q-900 110 -200 200Q80 120 360 190Q700 90 1100 170T3000 150V300H-2000Z" fill="#F28C5E"/><path d="M-2000 236Q-300 190 200 226Q500 180 900 214T3000 200V300H-2000Z" fill="#D9694A"/>';
+for(let n=1;n<=4;n++){const x=X(n*5)+(n===4?34:8);e+=`<path d="M${x} ${Y(n*5)}v-62" stroke="#0B2F38" stroke-width="4"/><path class="ban" d="M${x+1} ${Y(n*5)-62}l${n===4?38:28} 11l${n===4?-38:-28} 11z"/>`}
+e+=`<path d="${d}V300Z" fill="#0B4F5C"/><path d="${d}" fill="none" stroke="#FFE14D" stroke-width="3.5"/>
+<g id="quien"><path d="M-6 0V-20M7 0V-20" stroke="#0B2F38" stroke-width="8" stroke-linecap="round"/><path d="M-20 -46Q-28 -34 -20 -20H-10V-48Z" fill="#FFE14D"/><path d="M-14 -17V-38Q-14 -52 0 -52Q14 -52 14 -38V-17Z" fill="#0E6070"/><path d="M4 -40L20 -50" stroke="#C98B5E" stroke-width="7" stroke-linecap="round"/><circle cy="-65" r="15" fill="#C98B5E"/><path d="M-16 -64Q-19 -84 0 -83Q17 -83 15 -70Q4 -76 -8 -72Q-10 -64 -16 -64Z" fill="#3B2417"/><circle cx="7" cy="-65" r="2.3" fill="#0B2F38"/><path d="M3 -58Q8 -55 12 -59" fill="none" stroke="#0B2F38" stroke-width="2" stroke-linecap="round"/></g>`;
+svg.innerHTML=e;return k=>{document.getElementById('quien').style.transform=`translate(${X(k)}px,${k?Y(k):252}px)`;document.querySelectorAll('.ban').forEach((b,i)=>b.classList.toggle('si',k>=(i+1)*5))}},
+niveles:[
  {t:'La x está abajo',d:'Solo fracciones. Súbela y cambia el signo.',q:abajo,p:'¿Cómo queda al subir la x?'},
  {t:'Hay raíz',d:'Solo raíces. Vuélvelas fracción.',q:raices,p:'¿Cómo se ve como potencia?'},
  {t:'Las dos juntas',d:'Primero la raíz, y luego súbela.',q:juntas,p:'¿Cómo se ve sin disfraz?'},
